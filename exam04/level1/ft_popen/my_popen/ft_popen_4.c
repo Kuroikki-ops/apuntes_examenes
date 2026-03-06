@@ -50,13 +50,14 @@ int	ft_popen(const char *file, char *const argv[], char type)
 	{
 		if (type == 'r')
 		{
-			close(fd[0]);
-			return (fd[1]);
-		}
-		else
-		{
 			close(fd[1]);
 			return (fd[0]);
 		}
+		else
+		{
+			close(fd[0]);
+			return (fd[1]);
+		}
 	}
 }
+// NO TE OVIDES DE QUE 'r' DEVUELVE fd[0] Y 'w' DEVUELVE fd[1] !!!!!!!
