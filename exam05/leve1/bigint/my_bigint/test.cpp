@@ -18,7 +18,7 @@
 
 Test::Test(void) {_num = "0";}
 
-Test::Test(unsigned long long nbr) {
+Test::Test(unsigned int nbr) {
 
 	std::stringstream	tmp;
 
@@ -68,10 +68,7 @@ std::string	addition(const Test& obj1, const Test& obj2)
 			diff--;
 		}
 	}
-
-	std::cout << "\nSTR1: " << str1 << "\n"; 
-	std::cout << "STR2: " << str2 << "\n"; 
-
+//	
 	int	n_tmp1;
 	int	n_tmp2;
 	int	carry = 0;
@@ -83,27 +80,16 @@ std::string	addition(const Test& obj1, const Test& obj2)
 		n_tmp1 = str1[i] - '0';
 		n_tmp2 = str2[i] - '0';
 		res = n_tmp1 + n_tmp2 + carry;
-
-		std::cout << "Res: " << res << "\n"; 
-		
 		if (res > 9)
 		{
 			carry = res / 10;
-			
-			std::cout << "Carry: " << carry << "\n"; 
-			
 			result.push_back((res % 10) + '0');
 		}
 		else
 			result.push_back(res + '0');
-	
-		std::cout << "Resultado For: " << result << "\n"; 
 	}
-	
 	if (carry != 0)
 		result.push_back(carry + '0');
-
-	std::cout << "Resultado Final: " << result << "\n"; 
 
 	return (reverse(result));
 }

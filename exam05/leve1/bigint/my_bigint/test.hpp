@@ -21,12 +21,32 @@ class	Test {
 		std::string	_num;
 	public:
 		Test(void);
-		Test(unsigned long long nbr);
+		Test(unsigned int nbr);
 		~Test(void);
 
 		std::string	getNum(void) const;
 
+//		Operaciones
 		Test		operator+(const Test& other) const;
+		Test&		operator+=(const Test& other);
+
+//		Incremento//Decremento
+		Test		operator++(int);
+		Test&		operator++(void);
+
+//		Comparacion
+/*		bool		operator<(const Test& other) const;
+		bool		operator<=(const Test& other) const;
+		bool		operator>(const Test& other) const;
+		bool		operator>=(const Test& other) const;
+		bool		operator==(const Test& other) const;
+		bool		operator!=(const Test& other) const;
+
+//		Shifteo ??
+		Test		operator<<(const Test& other) const;
+		Test&		operator<<=(const Test& other) const;
+		Test		operator>>(const Test& other) const;
+		Test&		operator>>=(const Test& other) const;*/
 };
 
 std::ostream& operator<<(std::ostream& output, const Test& num);
