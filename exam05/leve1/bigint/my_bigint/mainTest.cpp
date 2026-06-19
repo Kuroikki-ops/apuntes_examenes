@@ -12,7 +12,7 @@
 
 #include <iostream>
 #include <string>
-#include "test.hpp"
+#include "Test2.hpp"
 
 int	main(void)
 {
@@ -20,20 +20,30 @@ int	main(void)
 	Test	b(30);
 
 	std::cout 
-		<< "A = " << a << "\n"
-		<< "B = " << b << "\n"
-		<< "A + B = " << a + b << "\n"
-		<< "A += B = " << (a += b)
+		<< "\n===={ Operaciones }===="
+		<< "\nA = " << a << " | B = " << b
+		<< "\nA + B = " << a + b
+		<< "\nA += B = " << (a += b)
 		<< std::endl;
 
 	std::cout
-		<< "A = " << a << "\n"
-		<< "A++ = " << a++ << "\n"
-		<< "A = " << a << "\n"
+		<< "\n===={ Incrementos }===="
+		<< "\nA = " << a
+		<< "\nA++ = " << a++
+		<< "\nA = " << a
+		<< "\n++A = " << ++a
+		<< "\nA = " << a
+		<< std::endl;
 
-		<< "A = " << a << "\n"
-		<< "++A = " << ++a << "\n"
-		<< "A = " << a
+	std::cout
+		<< "\n==={ Comparaciones }==="
+		<< "\nA = " << a << " | B = " << b
+		<< "\n(A < B): TRUE[1] | FALSE[0]: " << (a < b)
+		<< "\n(A <= B): TRUE[1] | FALSE[0]: " << (a <= b)
+		<< "\n(A > B): TRUE[1] | FALSE[0]: " << (a > b)
+		<< "\n(A >= B): TRUE[1] | FALSE[0]: " << (a >= b)
+		<< "\n(A == B): TRUE[1] | FALSE[0]: " << (a == b)
+		<< "\n(A != B): TRUE[1] | FALSE[0]: " << (a != b)
 		<< std::endl;
 
 

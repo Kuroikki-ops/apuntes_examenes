@@ -35,7 +35,7 @@ class	Test {
 		Test&		operator++(void);
 
 //		Comparacion
-/*		bool		operator<(const Test& other) const;
+		bool		operator<(const Test& other) const;
 		bool		operator<=(const Test& other) const;
 		bool		operator>(const Test& other) const;
 		bool		operator>=(const Test& other) const;
@@ -43,7 +43,7 @@ class	Test {
 		bool		operator!=(const Test& other) const;
 
 //		Shifteo ??
-		Test		operator<<(const Test& other) const;
+/*		Test		operator<<(const Test& other) const;
 		Test&		operator<<=(const Test& other) const;
 		Test		operator>>(const Test& other) const;
 		Test&		operator>>=(const Test& other) const;*/

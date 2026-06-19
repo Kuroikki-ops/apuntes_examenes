@@ -11,10 +11,10 @@
 # **************************************************************************** #
 
 # Output NAME
-NAME 		= Test
+NAME 		= Test2
 
 # SRCs
-MAIN		= main.cpp
+MAIN		= mainTest.cpp
 
 SRC		= Test2.cpp
 #		  test.cpp

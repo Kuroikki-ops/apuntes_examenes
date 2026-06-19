@@ -14,7 +14,7 @@
 #include <string>
 #include <sstream>
 
-#include "test.hpp"
+#include "Test2.hpp"
 
 Test::Test(void) {_num = "0";}
 
@@ -108,6 +108,48 @@ Test&	Test::operator++(void) {
 	*(this) += Test(1);
 	
 	return (*this);
+}
+
+bool	Test::operator<(const Test& other) const {
+
+	if (this->_num < other._num)
+		return (true);
+	return (false);
+}
+
+bool	Test::operator<=(const Test& other) const {
+
+	if (this->_num <= other._num)
+		return (true);
+	return (false);
+}
+
+bool	Test::operator>(const Test& other) const {
+
+	if (this->_num > other._num)
+		return (true);
+	return (false);
+}
+
+bool	Test::operator>=(const Test& other) const {
+
+	if (this->_num >= other._num)
+		return (true);
+	return (false);
+}
+
+bool	Test::operator==(const Test& other) const {
+
+	if (this->_num == other._num)
+		return (true);
+	return (false);
+}
+
+bool	Test::operator!=(const Test& other) const {
+
+	if (this->_num != other._num)
+		return (true);
+	return (false);
 }
 
 std::ostream&	operator<<(std::ostream& output, const Test& num) {
