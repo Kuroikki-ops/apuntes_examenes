@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:03:56 by diespino          #+#    #+#             */
-/*   Updated: 2026/06/22 15:01:32 by diespino         ###   ########.fr       */
+/*   Updated: 2026/06/25 13:30:50 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,12 @@ class	Test {
 		bool		operator!=(const Test& other) const;
 
 //		Desplazamiento 10^n (multiplicacion)
-/*		Test		operator<<(const Test& other) const;
-		Test&		operator<<=(const Test& other) const;
+		Test		operator<<(unsigned int n) const;
+		Test&		operator<<=(unsigned int n);
 
 //		Desplazmiento 10^n (division)
-		Test		operator>>(const Test& other) const;
-		Test&		operator>>=(const Test& other) const;*/
+		Test		operator>>(unsigned int n) const;
+		Test&		operator>>=(unsigned int n);
 };
 
 std::ostream& operator<<(std::ostream& output, const Test& num);

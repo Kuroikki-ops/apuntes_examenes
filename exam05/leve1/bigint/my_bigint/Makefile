@@ -6,18 +6,17 @@
 #    By: diespino <diespino@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/07 16:08:48 by diespino          #+#    #+#              #
-#    Updated: 2026/05/29 18:51:27 by diespino         ###   ########.fr        #
+#    Updated: 2026/06/25 13:52:23 by diespino         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # Output NAME
-NAME 		= Test2
+NAME 		= Bigint
 
 # SRCs
-MAIN		= mainTest.cpp
+MAIN		= main.cpp
 
-SRC		= Test2.cpp
-#		  test.cpp
+SRC		= bigint.cpp
 
 OBJS		= $(MAIN:.cpp=.o) $(SRC:.cpp=.o)
 DEPS		= $(MAIN:.cpp=.d) $(SRC:.cpp=.d)

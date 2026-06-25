@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   test.cpp                                           :+:      :+:    :+:   */
+/*   Test2.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:20:50 by diespino          #+#    #+#             */
-/*   Updated: 2026/06/18 15:51:20 by diespino         ###   ########.fr       */
+/*   Updated: 2026/06/25 13:31:17 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,6 +150,38 @@ bool	Test::operator!=(const Test& other) const {
 	if (this->_num != other._num)
 		return (true);
 	return (false);
+}
+
+Test	Test::operator<<(unsigned int n) const {
+
+	Test	tmp(*this);
+
+	tmp._num.insert(tmp._num.end(), n, '0');
+	return (tmp);
+}
+
+Test&	Test::operator<<=(unsigned int n) {
+
+	(*this) = (*this) << n;
+	return (*this);
+}
+
+Test	Test::operator>>(unsigned int n) const {
+
+	Test	tmp(*this);
+	size_t	len = tmp._num.length();
+
+	if (n >= len)
+		tmp._num = "0";
+	else
+		tmp._num.erase(len - n, n);
+	return (tmp);
+}
+
+Test&	Test::operator>>=(unsigned int n) {
+
+	(*this) = (*this) >> n;
+	return (*this);
 }
 
 std::ostream&	operator<<(std::ostream& output, const Test& num) {
