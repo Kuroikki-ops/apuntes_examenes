@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/25 13:36:33 by diespino          #+#    #+#             */
-/*   Updated: 2026/06/25 14:51:14 by diespino         ###   ########.fr       */
+/*   Updated: 2026/06/26 15:36:01 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,15 @@ class	Bigint {
 
 		Bigint	operator+(const Bigint& other) const;
 		Bigint&	operator+=(const Bigint& other);
+		
+		Bigint&	operator++(void);
+		Bigint	operator++(int);
+
+		Bigint	operator<<(unsigned int n) const;
+		Bigint&	operator<<=(unsigned int n);
+
+		Bigint	operator>>(unsigned int n) const;
+		//Bigint&	operator>>=(unsigned int n);
 };
 
 std::ostream&	operator<<(std::ostream& output, const Bigint& num);

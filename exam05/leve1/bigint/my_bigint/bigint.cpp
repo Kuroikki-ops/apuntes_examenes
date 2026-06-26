@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/25 13:43:40 by diespino          #+#    #+#             */
-/*   Updated: 2026/06/25 14:51:08 by diespino         ###   ########.fr       */
+/*   Updated: 2026/06/26 15:35:54 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,34 +39,23 @@ Bigint::~Bigint(void) {}
 
 std::string	Bigint::getNum(void) const {return(_num);}
 
-void		comp_n_fill(std::string	str1, std::string str2)
+void		comp_n_fill(std::string& rev1, std::string& rev2)
 {
-	size_t	len1 = str1.length();
-	size_t	len2 = str2.length();
-	size_t	diff;
-
-	if (len1 > len2)
-	{
-		diff = len1 - len2;
-		for (size_t i = 0; i != diff; i++)
-			str2.push_back('0');
-	}
-	else
-	{
-		diff = len2 - len1;
-		for (size_t i = 0; i != diff; i++)
-			str1.push_back('0');
-	}
+	size_t	len1 = rev1.length();
+	size_t	len2 = rev2.length();
 	
+	if (len1 > len2)
+		rev2.append(len1 - len2, '0');
+	else if (len1 < len2)
+		rev1.append(len2 - len1, '0');
 }
 
 std::string	reverse(std::string str)
 {
-	size_t		len =  str.length();
 	std::string	result;
 
-	for (size_t i = len; i != 0; i--)
-		result.push_back(str[i]);
+	for (size_t i = str.length(); i > 0; i--)
+		result.push_back(str[i - 1]);
 	return (result);
 }
 
@@ -76,26 +65,75 @@ std::string	addition(std::string str1, std::string str2)
 	std::string	rev2 = reverse(str2);
 	std::string	result;
 	
-	std::cout
-		<< "\nrev1: " << rev1
-		<< "\nrev2: " << rev2
-		<< std::endl;
-
 	comp_n_fill(rev1, rev2);
 	
-	std::cout
-		<< "\nrev1: " << rev1
-		<< "\nrev2: " << rev2
-		<< std::endl;
-	return ("124");
+	int	carry = 0;
+	size_t	len = rev1.length();
+
+	for (size_t i = 0; i < len; i++)
+	{
+		int	n1 = rev1[i] - '0';
+		int	n2 = rev2[i] - '0';
+		int	sum = n1 + n2 + carry;
+
+		result.push_back((sum % 10) + '0');
+		carry = sum / 10;
+	}
+	if (carry)
+		result.push_back(carry - '0');
+
+	return (reverse(result));
 }
 
 Bigint	Bigint::operator+(const Bigint& other) const {
 
-	Bigint	tmp;
+	Bigint	result;
 
-	tmp._num = addition(this->getNum(), other.getNum());
+	result._num = addition(this->getNum(), other.getNum());
+	return (result);
+}
+
+Bigint&	Bigint::operator+=(const Bigint& other) {
+
+	(*this) = (*this) + other;
+	return (*this);
+}
+
+Bigint	Bigint::operator++(int) {
+
+	Bigint	tmp(*this);
+
+	(*this) = (*this) + Bigint(1);
 	return (tmp);
+}
+
+Bigint&	Bigint::operator++(void) {
+
+	(*this) = (*this) + Bigint(1);
+	return (*this);
+}
+
+Bigint	Bigint::operator<<(unsigned int n) const {
+
+	Bigint	result(*this);
+
+	for (unsigned int i = 0; i < n; i++)
+		result._num.push_back('0');
+	return (result);
+}
+
+Bigint&	Bigint::operator<<=(unsigned int n) {
+
+	for (unsigned int i = 0; i < n; i++)
+		(*this)._num.push_back('0');
+	return (*this);
+}
+
+Bigint	Bigint::operator>>(unsigned int n) const {
+
+	Bigint	result(*this);
+
+	return (result);
 }
 
 std::ostream&	operator<<(std::ostream& output, const Bigint& num) {
