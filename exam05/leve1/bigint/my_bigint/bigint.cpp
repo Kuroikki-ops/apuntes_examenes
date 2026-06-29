@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/25 13:43:40 by diespino          #+#    #+#             */
-/*   Updated: 2026/06/26 15:35:54 by diespino         ###   ########.fr       */
+/*   Updated: 2026/06/29 14:33:04 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ Bigint&	Bigint::operator=(const Bigint& other) {
 }
 
 Bigint::~Bigint(void) {}
+
+//==============================================================================
 
 std::string	Bigint::getNum(void) const {return(_num);}
 
@@ -99,6 +101,8 @@ Bigint&	Bigint::operator+=(const Bigint& other) {
 	return (*this);
 }
 
+//==============================================================================
+
 Bigint	Bigint::operator++(int) {
 
 	Bigint	tmp(*this);
@@ -113,6 +117,19 @@ Bigint&	Bigint::operator++(void) {
 	return (*this);
 }
 
+//==============================================================================
+
+unsigned int	toInt(std::string num) {
+
+	std::stringstream	ss(num);
+	unsigned int		res;
+
+	ss >> res;
+	return (res);
+}
+
+//==============================================================================
+
 Bigint	Bigint::operator<<(unsigned int n) const {
 
 	Bigint	result(*this);
@@ -122,19 +139,99 @@ Bigint	Bigint::operator<<(unsigned int n) const {
 	return (result);
 }
 
-Bigint&	Bigint::operator<<=(unsigned int n) {
+Bigint	Bigint::operator<<(const Bigint& other) const {
 
-	for (unsigned int i = 0; i < n; i++)
-		(*this)._num.push_back('0');
-	return (*this);
+	unsigned int	n = toInt(other._num);
+
+	return (*this << n);
 }
+
+//==============================================================================
 
 Bigint	Bigint::operator>>(unsigned int n) const {
 
-	Bigint	result(*this);
+	Bigint	res(*this);
+	size_t	len = res._num.length();
 
-	return (result);
+	if (n >= len)
+		res._num = "0";
+	else
+		res._num.erase(len - n, n);
+	return (res);
 }
+
+Bigint	Bigint::operator>>(const Bigint& other) const {
+
+	unsigned int	n = toInt(other._num);
+
+	return (*this >> n);
+}
+
+//==============================================================================
+
+Bigint&	Bigint::operator<<=(unsigned int n) {
+
+	(*this) = (*this) << n;
+	return (*this);
+}
+
+Bigint&	Bigint::operator<<=(const Bigint& other) {
+
+	(*this) = (*this) << toInt(other._num);
+	return (*this);
+}
+
+//==============================================================================
+
+Bigint&	Bigint::operator>>=(unsigned int n) {
+
+	(*this) = (*this) >> n;
+	return (*this);
+}
+
+Bigint&	Bigint::operator>>=(const Bigint& other) {
+
+	(*this) = (*this) >> toInt(other._num);
+	return (*this);
+}
+
+//==============================================================================
+
+bool	Bigint::operator<(const Bigint& other) const {
+
+	if (this->_num.length() != other._num.length())
+		return (this->_num.length() < other._num.length());
+	return (this->_num < other._num);
+}
+
+bool	Bigint::operator>(const Bigint& other) const {
+
+	if (this->_num.length() != other._num.length())
+		return (this->_num.length() > other._num.length());
+	return (this->_num > other._num);
+}
+
+bool	Bigint::operator<=(const Bigint& other) const {
+
+	return (*this < other) || (*this == other);
+}
+
+bool	Bigint::operator>=(const Bigint& other) const {
+
+	return (*this > other) || (*this == other);
+}
+
+bool	Bigint::operator==(const Bigint& other) const {
+
+	return (this->_num == other._num);
+}
+
+bool	Bigint::operator!=(const Bigint& other) const {
+
+	return (this->_num != other._num);
+}
+
+//==============================================================================
 
 std::ostream&	operator<<(std::ostream& output, const Bigint& num) {
 	
