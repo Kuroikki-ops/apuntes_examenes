@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/25 13:36:33 by diespino          #+#    #+#             */
-/*   Updated: 2026/06/29 14:33:08 by diespino         ###   ########.fr       */
+/*   Created: 2026/06/30 11:54:05 by diespino          #+#    #+#             */
+/*   Updated: 2026/07/01 15:31:48 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,45 +16,26 @@
 # include <string>
 # include <iostream>
 
-class	Bigint {
+class bigint {
 
 	private:
 		std::string	_num;
 	public:
-		Bigint(void);
-		Bigint(unsigned int num);
-		Bigint(const Bigint& other);
-		Bigint& operator=(const Bigint& other);
-		~Bigint(void);
+		bigint(void);
+		bigint(unsigned int nbr);
+		bigint(const bigint& other);
+		bigint& operator=(const bigint& other);
+		~bigint(void);
 
 		std::string	getNum(void) const;
 
-		Bigint	operator+(const Bigint& other) const;
-		Bigint&	operator+=(const Bigint& other);
+		bigint		operator+(const bigint& other) const;
+		bigint&		operator+=(const bigint& other);
 		
-		Bigint&	operator++(void);
-		Bigint	operator++(int);
-
-		Bigint	operator<<(unsigned int n) const;
-		Bigint	operator<<(const Bigint& other) const;
-		Bigint	operator>>(unsigned int n) const;
-		Bigint	operator>>(const Bigint& other) const;
-
-		Bigint&	operator<<=(unsigned int n);
-		Bigint&	operator<<=(const Bigint& other);
-		Bigint&	operator>>=(unsigned int n);
-		Bigint&	operator>>=(const Bigint& other);
-
-		bool	operator<(const Bigint& other) const;
-		bool	operator>(const Bigint& other) const;
-
-		bool	operator<=(const Bigint& other) const;
-		bool	operator>=(const Bigint& other) const;
-
-		bool	operator==(const Bigint& other) const;
-		bool	operator!=(const Bigint& other) const;
+		bigint&		operator++(void);
+		bigint		operator++(int);
 };
 
-std::ostream&	operator<<(std::ostream& output, const Bigint& num);
+std::ostream&	operator<<(std::ostream& output, const bigint& bigint);
 
 #endif
