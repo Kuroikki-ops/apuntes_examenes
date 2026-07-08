@@ -29,8 +29,36 @@ class	bigint {
 
 		std::string	getNum(void) const;
 
+
 		bigint		operator+(const bigint& other);
 		bigint		operator+(unsigned int nbr);
+
+		bigint&		operator+=(const bigint& other);
+		bigint&		operator+=(unsigned int nbr);
+
+		bigint		operator++(int);
+		bigint&		operator++(void);
+
+		bigint		operator<<(unsigned int nbr) const;
+		bigint		operator<<(const bigint& other) const;
+
+		bigint&		operator<<=(unsigned int nbr);
+		bigint&		operator<<=(const bigint& other);
+
+		bigint		operator>>(unsigned int nbr) const;
+		bigint		operator>>(const bigint& other) const;
+
+		bigint&		operator>>=(unsigned int nbr);
+		bigint&		operator>>=(const bigint& other);
+
+		bool		operator<(const bigint& other) const;
+		bool		operator>(const bigint& other) const;
+
+		bool		operator<=(const bigint& other) const;
+		bool		operator>=(const bigint& other) const;
+
+		bool		operator==(const bigint& other) const;
+		bool		operator!=(const bigint& other) const;
 };
 
 std::ostream&	operator<<(std::ostream& output, const bigint& bigint);
