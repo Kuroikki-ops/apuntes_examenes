@@ -41,8 +41,11 @@ class	bigint {
 		bool		operator<(const bigint& other) const;
 		bool		operator<(unsigned int num) const;
 
-		bigint		operator<<(const bigint& other) const;
 		bigint		operator<<(unsigned int num) const;
+		bigint		operator<<(const bigint& other) const;
+
+		bigint&		operator<<=(unsigned int num);
+		bigint&		operator<<=(const bigint& other);
 };
 
 std::ostream& operator<<(std::ostream& output, const bigint& bigint);

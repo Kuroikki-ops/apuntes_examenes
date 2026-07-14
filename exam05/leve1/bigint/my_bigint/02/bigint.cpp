@@ -144,7 +144,7 @@ bool		bigint::operator<(unsigned int num) const {
 	return (*this < tmp);
 }
 
-unsigned int		toInt(std::string str) {
+unsigned int	toInt(std::string str) {
 
 	unsigned int		num;
 	std::stringstream	ss(str);
@@ -155,7 +155,7 @@ unsigned int		toInt(std::string str) {
 
 bigint		bigint::operator<<(unsigned int num) const {
 
-	bigint		res(*this);
+	bigint	res(*this);
 
 	for (unsigned int i = 0; i < num; i++)
 		res._num.push_back('0');
@@ -165,6 +165,20 @@ bigint		bigint::operator<<(unsigned int num) const {
 bigint		bigint::operator<<(const bigint& other) const {
 
 	unsigned int	num = toInt(other.getNum());
+	bigint			res(*this);
 
-	return (bigint(*this) << num);
+	res = *this << num;
+	return (res);
+}
+
+bigint&		bigint::operator<<=(const bigint& other) {
+
+	*this = *this << other;
+	return (*this);
+}
+
+bigint&		bigint::operator<<=(unsigned int num) {
+
+	*this = *this << num;
+	return (*this);
 }
