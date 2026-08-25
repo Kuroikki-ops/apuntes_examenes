@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/24 18:56:22 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/25 16:51:56 by diespino         ###   ########.fr       */
+/*   Updated: 2026/08/25 20:44:35 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,4 +119,55 @@ bigint&	bigint::operator+=(const bigint& other) {
 bigint&	bigint::operator+=(unsigned int num) {
 
 	return (*this += bigint(num));
+}
+
+/*============================================================================*/
+
+bigint	bigint::operator++(int) {
+
+	bigint	tmp(*this);
+
+	*this += 1;
+	return (tmp);
+}
+
+bigint&	bigint::operator++(void) {
+
+	*this += 1;
+	return (*this);
+}
+
+/*============================================================================*/
+
+unsigned int	toUint(std::string num)
+{
+	std::stringstream	ss(num);
+	unsigned int		result;
+
+	ss >> result;
+	return (result);
+}
+
+bigint	bigint::operator<<(const bigint& other) const {
+
+	return (*this << toUint(other.getNum()));
+}
+
+bigint	bigint::operator<<(unsigned int num) const {
+
+	bigint	result(*this);
+
+	for (unsigned int i = 0; i < num; i++)
+		result._num.push_back('0');
+	return (result);
+}
+
+bigint&	bigint::operator<<=(const bigint& other) {
+
+	return (*this = *this << other);
+}
+
+bigint&	bigint::operator<<=(unsigned int num) {
+
+	return (*this = *this << num);
 }
