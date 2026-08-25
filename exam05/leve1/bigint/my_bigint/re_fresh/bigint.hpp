@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/24 18:50:36 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/24 19:50:57 by diespino         ###   ########.fr       */
+/*   Updated: 2026/08/25 16:52:03 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,10 @@ class bigint {
 		std::string	getNum(void) const;
 
 		bigint	operator+(const bigint& other) const;
+		bigint	operator+(unsigned int num) const;
+
+		bigint& operator+=(const bigint& other);
+		bigint& operator+=(unsigned int num);
 };
 
 std::ostream&	operator<<(std::ostream& output, const bigint& num);
