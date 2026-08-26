@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/24 18:56:22 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/25 20:44:35 by diespino         ###   ########.fr       */
+/*   Updated: 2026/08/26 18:01:29 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,6 +148,8 @@ unsigned int	toUint(std::string num)
 	return (result);
 }
 
+/*----------------------------------------------------------------------------*/
+
 bigint	bigint::operator<<(const bigint& other) const {
 
 	return (*this << toUint(other.getNum()));
@@ -162,6 +164,8 @@ bigint	bigint::operator<<(unsigned int num) const {
 	return (result);
 }
 
+/*----------------------------------------------------------------------------*/
+
 bigint&	bigint::operator<<=(const bigint& other) {
 
 	return (*this = *this << other);
@@ -170,4 +174,73 @@ bigint&	bigint::operator<<=(const bigint& other) {
 bigint&	bigint::operator<<=(unsigned int num) {
 
 	return (*this = *this << num);
+}
+
+/*----------------------------------------------------------------------------*/
+
+bigint	bigint::operator>>(const bigint& other) const {
+
+	return (*this >> toUint(other.getNum()));
+}
+
+bigint	bigint::operator>>(unsigned int num) const {
+
+	bigint	result(*this);
+	size_t	len = result._num.length();
+
+	if (num >= len)
+		result._num = "0";
+	else
+		result._num.erase(len - num, num);
+	return (result);
+}
+
+/*----------------------------------------------------------------------------*/
+
+bigint&	bigint::operator>>=(const bigint& other) {
+
+	return (*this = *this >> toUint(other.getNum()));
+}
+
+bigint&	bigint::operator>>=(unsigned int num) {
+
+	return (*this = *this >> num);
+}
+
+/*============================================================================*/
+
+bool	bigint::operator<(const bigint& other)  const {
+
+	if (this->_num.length() != other._num.length())
+		return (this->_num.length() < other._num.length());
+	else
+		return (this->_num < other._num);
+}
+
+bool	bigint::operator>(const bigint& other) const {
+
+	if (this->_num.length() != other._num.length())
+		return (this->_num.length() > other._num.length());
+	else
+		return (this->_num > other._num);
+}
+
+bool	bigint::operator<=(const bigint& other) const {
+
+	return (*this < other || *this == other);
+}
+
+bool	bigint::operator>=(const bigint& other) const {
+
+	return (*this > other || *this == other);
+}
+
+bool	bigint::operator==(const bigint& other) const {
+
+	return (this->_num == other._num);
+}
+
+bool	bigint::operator!=(const bigint& other) const {
+
+	return (this->_num != other._num);
 }
