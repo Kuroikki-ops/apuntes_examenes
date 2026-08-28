@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/25 13:48:45 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/26 18:01:24 by diespino         ###   ########.fr       */
+/*   Updated: 2026/08/26 18:07:05 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 int	main(void)
 {
-/*	bigint	a(12);
+	bigint	a(12);
 	bigint	b(2);
 
 	std::cout
@@ -61,7 +61,7 @@ int	main(void)
 		<< "\nA(" << a << ") == B(" << b << ") = " << (a ==b)
 		<< "\nA(" << a << ") != B(" << b << ") = " << (a != b)
 		<< std::endl;
-*/	
+/*	
 	const bigint a(42);
 	bigint b(21), c, d(1337), e(d);
 
@@ -102,6 +102,6 @@ int	main(void)
 
 	std::cout << "x= " << (x <<= 5) << ", y= " << (y <<= 12) << std::endl;
 	std::cout << "(x >= y) = " << (x >= y) << ", x: " << x << ", y: " << y << std::endl;
-
+*/
 	return (0);
 }

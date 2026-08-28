@@ -5,16 +5,17 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/30 11:54:05 by diespino          #+#    #+#             */
-/*   Updated: 2026/07/01 15:31:48 by diespino         ###   ########.fr       */
+/*   Created: 2026/08/26 19:58:48 by diespino          #+#    #+#             */
+/*   Updated: 2026/08/28 15:15:34 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BIGINT_HPP
 # define BIGINT_HPP
 
-# include <string>
 # include <iostream>
+# include <sstream> // ??
+# include <string>
 
 class bigint {
 
@@ -22,18 +23,18 @@ class bigint {
 		std::string	_num;
 	public:
 		bigint(void);
-		bigint(unsigned int nbr);
+		bigint(unsigned int num);
 		bigint(const bigint& other);
 		bigint& operator=(const bigint& other);
 		~bigint(void);
 
 		std::string	getNum(void) const;
 
-		bigint		operator+(const bigint& other) const;
-		bigint&		operator+=(const bigint& other);
-		
-		bigint&		operator++(void);
-		bigint		operator++(int);
+		bigint	operator+(const bigint& other) const;
+		bigint	operator+(unsigned int num) const;
+
+		bigint&	operator+=(const bigint& other);
+		bigint&	operator+=(unsigned int num);
 };
 
 std::ostream&	operator<<(std::ostream& output, const bigint& bigint);
