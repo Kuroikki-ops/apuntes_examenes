@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:34:17 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/28 15:28:10 by diespino         ###   ########.fr       */
+/*   Updated: 2026/09/02 18:53:26 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,76 +48,35 @@ std::ostream&	operator<<(std::ostream& output, const bigint& bigint) {
 
 /*============================================================================*/
 
-std::string	reverse(std::string str) {
+bool	bigint::operator==(const bigint& other) const {return (this->_num == other._num);}
 
-	std::string	result;
+bool	bigint::operator!=(const bigint& other) const {return (this->_num != other._num);}
 
-	for (size_t i = str.length(); i > 0; i--)
-		result.push_back(str[i - 1]);
-	return (result);
+bool	bigint::operator<(const bigint& other) const {
+
+	if (this->_num.length() != other._num.length())
+		return (this->_num.length() < other._num.length());
+	return (this->_num < other._num);
+
 }
 
-void		comp_n_fill(std::string& rev1, std::string& rev2) {
+bool	bigint::operator<=(const bigint& other) const {
 
-	size_t	len1 = rev1.length();
-	size_t	len2 = rev2.length();
-
-	if (len1 > len2)
-		rev2.append(len1 - len2, '0');
-	else if (len2 > len1)
-		rev1.append(len2 - len1, '0');
+	if (*this == other || *this < other)
+		return (true);
+	return (false);
 }
 
-std::string	addition(std::string str1, std::string str2) {
+bool	bigint::operator>(const bigint& other) const {
 
-	std::string	rev1 = reverse(str1);
-	std::string	rev2 = reverse(str2);
-	std::string	result;
-
-	comp_n_fill(rev1, rev2);
-
-	int	carry = 0;
-	size_t	len = rev1.length();
-
-	for (size_t i = 0; i < len; i++)
-	{
-		int	n1 = rev1[i] - '0';
-		int	n2 = rev2[i] - '0';
-		int	op = n1 + n2 + carry;
-
-		result.push_back((op % 10) + '0');
-		carry = op / 10;
-	}
-	if (carry)
-		result.push_back(carry - '0');
-
-	return (reverse(result));
+	if (this->_num.length() != other._num.length())
+		return (this->_num.length() > other._num.length());
+	return (this->_num > other._num);
 }
 
-bigint	bigint::operator+(const bigint& other) const {
+bool	bigint::operator>=(const bigint& other) const {
 
-	bigint	result;
-
-	result._num = addition(this->getNum(), other.getNum());
-	return (result);
+	if (*this == other || *this > other)
+		return (true);
+	return (false);
 }
-
-bigint	bigint::operator+(unsigned int num) const {
-
-	bigint	result(num);
-
-	return (*this + result);
-}
-
-bigint&	bigint::operator+=(const bigint& other) {
-
-	return (*this = *this + other);
-}
-
-bigint&	bigint::operator+=(unsigned int num) {
-
-	return (*this += bigint(num));
-}
-
-/*============================================================================*/
-

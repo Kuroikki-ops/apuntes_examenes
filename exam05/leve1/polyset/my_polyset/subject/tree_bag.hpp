@@ -26,7 +26,7 @@ public:
   virtual void clear();
 
 private:
-  static void destroy_tree(node *);
-  static void print_node(node *);
-  static void *copy_node(node *);
+  static void	destroy_tree(node *);
+  static void	print_node(node *);
+  static void*	copy_node(node *);
 };

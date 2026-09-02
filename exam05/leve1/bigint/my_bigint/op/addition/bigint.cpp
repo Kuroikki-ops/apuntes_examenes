@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/28 14:34:17 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/28 15:28:10 by diespino         ###   ########.fr       */
+/*   Updated: 2026/09/02 19:02:28 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,3 +121,12 @@ bigint&	bigint::operator+=(unsigned int num) {
 
 /*============================================================================*/
 
+bigint&	bigint::operator++(void) {return (*this += 1);}
+
+bigint	bigint::operator++(int) {
+
+	bigint	tmp(*this);
+
+	*this += 1;
+	return (tmp);
+}

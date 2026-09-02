@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 19:58:48 by diespino          #+#    #+#             */
-/*   Updated: 2026/08/28 15:15:34 by diespino         ###   ########.fr       */
+/*   Updated: 2026/09/02 18:56:53 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define BIGINT_HPP
 
 # include <iostream>
-# include <sstream> // ??
 # include <string>
 
 class bigint {
@@ -35,6 +34,9 @@ class bigint {
 
 		bigint&	operator+=(const bigint& other);
 		bigint&	operator+=(unsigned int num);
+
+		bigint& operator++(void);
+		bigint	operator++(int);
 };
 
 std::ostream&	operator<<(std::ostream& output, const bigint& bigint);
