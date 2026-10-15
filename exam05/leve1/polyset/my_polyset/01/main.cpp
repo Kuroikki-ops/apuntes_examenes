@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 17:40:08 by diespino          #+#    #+#             */
-/*   Updated: 2026/09/02 17:41:02 by diespino         ###   ########.fr       */
+/*   Updated: 2026/10/15 19:39:22 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,10 @@ void	testBasicOp(searchable_bag* bag) {
 
 //	Test single insertion
 	bag->insert(1);
+	bag->insert(1);
 	bag->insert(2);
 	bag->insert(3);
-	std::cout << "\nINSERT: 1, 2, 3\nINSIDE BAG: ";
+	std::cout << "\nINSERT: 1, 1, 2, 3\nINSIDE BAG: ";
 	bag->print();
 
 //	Test array insertion
@@ -50,7 +51,7 @@ void	testSetOp(searchable_bag* bag) {
 
 	std::cout << "\n=={ TEST [SET]}==\n";
 
-	set	new_set(bag);
+	set	new_set(*bag);
 
 //	Insertion test
 	new_set.insert(1);
