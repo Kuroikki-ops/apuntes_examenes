@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 16:53:27 by diespino          #+#    #+#             */
-/*   Updated: 2026/10/15 14:33:38 by diespino         ###   ########.fr       */
+/*   Updated: 2026/10/21 13:00:53 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ std::string	addition(std::string str1, std::string str2) {
 		carry = op / 10;
 	}
 	if (carry)
-		result.push_back(carry - '0');
+		result.push_back(carry + '0');
 	return (reverse(result));
 }
 
@@ -148,8 +148,11 @@ bigint	bigint::operator<<(unsigned int num) {
 
 	bigint	result(*this);
 
-	for (std::size_t i = 0; i < num; i++)
-		result._num.push_back('0');
+	if (result._num != "0")
+	{
+		for (std::size_t i = 0; i < num; i++)
+			result._num.push_back('0');
+	}
 	return (result);
 }
 

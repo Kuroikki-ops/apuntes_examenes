@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 14:45:14 by diespino          #+#    #+#             */
-/*   Updated: 2026/10/15 17:09:40 by diespino         ###   ########.fr       */
+/*   Updated: 2026/10/21 13:24:35 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int&	vect2::operator[](int indx) {
 	return (_y);
 }
 
-int	vect2::operator[](int indx) const {
+const int&	vect2::operator[](int indx) const {
 
 	if (indx == 0)
 		return (_x);
@@ -173,5 +173,5 @@ bool	vect2::operator==(const vect2& other) const {
 
 bool	vect2::operator!=(const vect2& other) const {
 
-	return (this->_x != other._x && this->_y != other._y);
+	return (this->_x != other._x || this->_y != other._y);
 }

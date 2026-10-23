@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 18:52:03 by diespino          #+#    #+#             */
-/*   Updated: 2026/10/15 19:07:12 by diespino         ###   ########.fr       */
+/*   Updated: 2026/10/16 16:17:15 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,19 @@
 #include "set.hpp"
 
 set::set(searchable_bag& s_bag) : bag(s_bag) {}
+
 set::~set(void) {}
 
 void	set::insert(int value) {
 
 	if (!(this->has(value)))
-		bag.insert(value);
+		bag.inset(value);
 }
 
-void	set::insert(int* data, int size) {
+void	set::insert(int *arr, int size) {
 
 	for (int i = 0; i < size; i++)
-		this->insert(data[i]);
+		this->insert(arr[i]);
 }
 
 void	set::print(void) const {bag.print();}
@@ -33,4 +34,4 @@ void	set::clear(void) {bag.clear();}
 
 bool	set::has(int value) const {return (bag.has(value));}
 
-const searchable_bag&	set::get_bag(void) const {return (this->bag);}
+const searchable_bag&	set::getBag(void) const {return (this->bag);}

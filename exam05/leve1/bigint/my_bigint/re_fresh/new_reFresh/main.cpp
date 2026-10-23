@@ -6,7 +6,7 @@
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/25 13:48:45 by diespino          #+#    #+#             */
-/*   Updated: 2026/10/13 19:32:43 by diespino         ###   ########.fr       */
+/*   Updated: 2026/10/21 13:17:14 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,29 @@ int	main(void)
 		<< "\nA(" << a << ") == B(" << b << ") = " << (a ==b)
 		<< "\nA(" << a << ") != B(" << b << ") = " << (a != b)
 		<< std::endl;
+	
+	bigint	c;
+
+	std::cout 
+		<< "\nC(" << c << ")"
+		<< "\nC(" << c << ") <<= 1 = " << (c <<= 1)
+		<< std::endl;
+
+	for (int i = 0; i < 200; i++)
+	{
+		c <<= 1;
+		c += 9;
+	}
+	std::cout << "C(" << c << ")" << std::endl;
+
+	bigint d(999999999u);
+	
+	std::cout 
+		<< "\nD(" << d << ")" 
+		<< "\nD++"<< std::endl;
+	d++;
+	
+	std::cout << "D(" << d << ")" << std::endl;
 /*	
 	const bigint a(42);
 	bigint b(21), c, d(1337), e(d);

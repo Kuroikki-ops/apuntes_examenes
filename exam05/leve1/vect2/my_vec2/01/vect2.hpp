@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: diespino <diespino@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/15 14:40:46 by diespino          #+#    #+#             */
-/*   Updated: 2026/10/15 17:09:44 by diespino         ###   ########.fr       */
+/*   Created: 2026/10/22 13:55:09 by diespino          #+#    #+#             */
+/*   Updated: 2026/10/22 15:28:02 by diespino         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,40 +24,29 @@ class vect2 {
 		vect2(void);
 		vect2(int x, int y);
 		vect2(const vect2& other);
-		vect2& operator=(const vect2& other);
+		vect2&	operator=(const vect2& other);
 		~vect2(void);
 
 		int	getX(void) const;
 		int	getY(void) const;
 
-		int&	operator[](int indx);
-		int	operator[](int indx) const;
-		
-		vect2	operator+(const vect2& other) const;
-		vect2	operator-(const vect2& other) const;
+		int&		operator[](int indx);
+		const int&	operator[](int indx) const;
 
-		vect2	operator+(int num) const;
-		vect2	operator-(int num) const;
-
-		vect2&	operator++(void);
-		vect2	operator++(int);
-		vect2&	operator--(void);
-		vect2	operator--(int);
-
-		vect2	operator-(void) const;
+		const vect2	operator+(const vect2& other) const;
+		const vect2	operator-(const vect2& other) const;
 
 		vect2&	operator+=(const vect2& other);
 		vect2&	operator-=(const vect2& other);
-		
-		vect2	operator*(int num) const;
-		vect2&	operator*=(int num);
 
-		bool	operator==(const vect2& other) const;
-		bool	operator!=(const vect2& other) const;
+		vect2&	operator++(void);
+		vect2	operator++(int);
+
+		vect2&	operator--(void);
+		vect2	operator--(int);
 };
 
-std::ostream& operator<<(std::ostream& output, const vect2& v);
-
-vect2	operator*(int num, const vect2& other);
+std::ostream&	operator<<(std::ostream& output, const vect2& v);
+//const vect2&	operator*(int num, const vect2& v) const;
 
 #endif
