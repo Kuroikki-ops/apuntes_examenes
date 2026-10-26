@@ -20,7 +20,7 @@
 typedef struct s_game
 {
 	int	width;// lineas
-	int	hight;// columnas
+	int	height;// columnas
 	int	iter;// itearaciones
 	int	x;// x???
 	int	y;// y???
