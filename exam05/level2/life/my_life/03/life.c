@@ -1,0 +1,119 @@
+
+#include "life.h"
+
+int		n_count(t_game *game, int y, int x) {
+
+	int	count = 0;
+
+	for (int i = -1; i <= 1; i++)
+	{
+		for (int j = -1; j <= 1; j++)
+		{
+			int	new_y = y + i;
+			int new_x = x + j;
+
+			if ((i != 0 || j != 0)
+					&& new_y > 0 && new_y < game->h
+					&& new_x > 0 && new_x < game->w
+					&& game->board[new_y * game->w + new_x] == 'O')
+				count++;
+		}
+	}
+	return (count);
+}
+
+int		play(t_game *game) {
+
+	char	*new_board = malloc(game->h * game->w * sizeof(char));
+
+	if (!new_board)
+		return (1);
+	for (int y = 0; y < game->h; y++)
+	{
+		for (int x = 0; x < game->w; x++)
+		{
+			int n = n_count(game, y, x);
+			
+			if ((n == 2 || n == 3) && game->board[y * game->w + x] == 'O')
+				new_board[y * game->w + x] = 'O';
+			else if (n == 3 && game->board[y * game->w + x] == ' ')
+				new_board[y * game->w + x] = 'O';
+			else
+				new_board[y * game->w + x] = ' ';
+		}
+	}
+	free(game->board);
+	game->board = new_board;
+	return (0);
+}
+
+void	print_game(t_game *game) {
+
+	for (int y = 0; y < game->h; y++)
+	{
+		for (int x = 0; x < game->w; x++)
+			putchar(game->board[y * game->w + x]);
+		putchar('\n');
+	}
+}
+
+void	fill_board(t_game *game) {
+
+	char c;
+
+	while (read(STDIN_FILENO, &c, 1) > 0)
+	{
+		if (c == 'w' && game->y > 0)
+			game->y--;
+		else if (c == 's' && game->y < game->h - 1)
+			game->y++;
+		else if (c == 'a' && game->x > 0)
+			game->x--;
+		else if (c == 'd' && game->x < game->w - 1)
+			game->x++;
+		else if (c == 'x')
+			game->draw = !game->draw;
+		if (game->draw)
+			game->board[game->y * game->w + game->x] = 'O';
+	}
+}
+
+int	init_game(t_game *game, char **argv) {
+
+	game->w = atoi(argv[1]);
+	game->h = atoi(argv[2]);
+	game->iter = atoi(argv[3]);
+	game->x = 0;
+	game->y = 0;
+	game->draw = 0;
+	game->board = malloc(game->w * game->h * sizeof(char));
+	if (!game->board)
+		return (1);
+	for (int i = 0; i < game->w * game->h; i++)
+		game->board[i] = ' ';
+	return (0);
+}
+
+int	main(int argc, char **argv) {
+
+	if (argc != 4)
+		return (EXIT_FAILURE);
+	
+	t_game game;
+	
+	if (init_game(&game, argv))
+		return (EXIT_FAILURE);
+	fill_board(&game);
+	
+	for (int i = 0; i < game.iter; i++)
+	{
+		if (play(&game))
+		{
+			free(game.board);
+			return (EXIT_FAILURE);
+		}
+	}
+	print_game(&game);
+	free(game.board);
+	return (0);
+}
