@@ -13,8 +13,8 @@ int		n_count(t_game *game, int y, int x) {
 			int new_x = x + j;
 
 			if ((i != 0 || j != 0)
-					&& new_y > 0 && new_y < game->h
-					&& new_x > 0 && new_x < game->w
+					&& new_y >= 0 && new_y < game->h
+					&& new_x >= 0 && new_x < game->w
 					&& game->board[new_y * game->w + new_x] == 'O')
 				count++;
 		}
@@ -24,16 +24,17 @@ int		n_count(t_game *game, int y, int x) {
 
 int		play(t_game *game) {
 
-	char	*new_board = malloc(game->h * game->w * sizeof(char));
+	char	*new_board = malloc(game->w * game->h);
 
 	if (!new_board)
 		return (1);
+
 	for (int y = 0; y < game->h; y++)
 	{
 		for (int x = 0; x < game->w; x++)
 		{
-			int n = n_count(game, y, x);
-			
+			int	n = n_count(game, y, x);
+
 			if ((n == 2 || n == 3) && game->board[y * game->w + x] == 'O')
 				new_board[y * game->w + x] = 'O';
 			else if (n == 3 && game->board[y * game->w + x] == ' ')
@@ -47,7 +48,7 @@ int		play(t_game *game) {
 	return (0);
 }
 
-void	print_game(t_game *game) {
+void	print_board(t_game *game) {
 
 	for (int y = 0; y < game->h; y++)
 	{
@@ -59,7 +60,7 @@ void	print_game(t_game *game) {
 
 void	fill_board(t_game *game) {
 
-	char c;
+	char	c;
 
 	while (read(STDIN_FILENO, &c, 1) > 0)
 	{
@@ -78,7 +79,7 @@ void	fill_board(t_game *game) {
 	}
 }
 
-int	init_game(t_game *game, char **argv) {
+int		init_game(t_game *game, char **argv) {
 
 	game->w = atoi(argv[1]);
 	game->h = atoi(argv[2]);
@@ -86,25 +87,29 @@ int	init_game(t_game *game, char **argv) {
 	game->x = 0;
 	game->y = 0;
 	game->draw = 0;
-	game->board = malloc(game->w * game->h * sizeof(char));
+
+	if (game->w <= 0 || game->h <= 0 || game->iter < 0)
+		return (1);
+
+	game->board = malloc(game->w * game->h);
 	if (!game->board)
 		return (1);
+
 	for (int i = 0; i < game->w * game->h; i++)
 		game->board[i] = ' ';
 	return (0);
 }
 
-int	main(int argc, char **argv) {
+int		main(int argc, char **argv) {
 
 	if (argc != 4)
 		return (EXIT_FAILURE);
-	
-	t_game game;
-	
+
+	t_game	game;
+
 	if (init_game(&game, argv))
 		return (EXIT_FAILURE);
 	fill_board(&game);
-	
 	for (int i = 0; i < game.iter; i++)
 	{
 		if (play(&game))
@@ -113,7 +118,7 @@ int	main(int argc, char **argv) {
 			return (EXIT_FAILURE);
 		}
 	}
-	print_game(&game);
+	print_board(&game);
 	free(game.board);
 	return (0);
 }
